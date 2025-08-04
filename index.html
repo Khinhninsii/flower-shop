@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flower shop</title>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        .container {
+            width: 90%;
+            margin: 0 auto;
+            max-width: 1200px;
+            padding: 0 20px;
+        }
+        /*header*/
+        header {
+            background-color: pink;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgb(0, 0, 0, 0.1);
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+            align-items: center;
+        }
+        .logo img {
+             max-width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: auto;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        .nav-links li {
+            margin-left: 30px;
+        }
+        .nav-links a {
+            font-weight: 300;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        /*hero section*/
+        .hero {
+            background-color: var(--light);
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+        }
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+       .hero-title {
+        font-size: 48px;
+        font-weight: 300;
+        margin-bottom: 20px;
+        line-height: 1.2;
+       }
+       .hero-subtitle {
+        font-size: 18px;
+        color: var(--text-light);
+        margin-bottom: 30px;
+        max-width: 500px;
+       }
+       .btn {
+        display: inline-block;
+        padding: 12px 30px;
+        background-color: var(--accent);
+        color: rgb(236, 134, 193);
+        border: none;
+        border-radius: 30px;
+        font-weight: 500px;
+        cursor: pointer;
+        transition: all 0.3s;
+       }
+       .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px rgba(212, 175, 55, 0.3);
+       }
+       /*best seller*/
+        .featured-products {
+            background-color: var(--light);
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-image {
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+        
+        .product-info {
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .product-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .product-price {
+            color: var(--secondary);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--secondary);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background-color: var(--primary);
+            color: var(--text);
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .testimonial-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .testimonial-text::before,
+        .testimonial-text::after {
+            content: '"';
+            font-size: 2rem;
+            color: var(--secondary);
+            opacity: 0.3;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+        }
+        
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            margin-bottom: 5px;
+        }
+        
+        .author-info p {
+            font-size: 0.8rem;
+            color: var(--secondary);
+            margin-bottom: 0;
+        }
+
+         /* Services Section */
+        .services {
+            background-color: var(--accent);
+            padding: 80px 0;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .service-card p {
+            color: #666;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            text-align: center;
+            background-color: white;
+        }
+        
+        .newsletter p {
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 30px 0 0 30px;
+            outline: none;
+            font-size: 1rem;
+        }
+        
+        .newsletter-btn {
+            padding: 15px 30px;
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 0 30px 30px 0;
+            cursor: pointer;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .newsletter-btn:hover {
+            background-color: var(--primary);
+        }
+
+         /* Footer */
+        footer {
+            background-color: pink;
+            color: rgb(255, 255, 255);
+            padding: 60px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-col h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+        
+        .footer-col p {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body>
+    <!--header-->
+    <header>
+        <div class="cointainer">
+            <nav>
+                <a href="#" class="logo">
+                    <img src="/Photo/flower logo.webp" alt="logo">
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#products">Best Seller</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="nav-icon">
+            <a href="#"><i class="fas fa-search" ></i> </a>
+            <a href="#"><i class="fas fa-user-circle"  ></i> </a>
+            <a href="#"><i class="fas fa-shopping-cart"  ></i> </a>
+        </div>
+        <div class="fas fa-bars" id="menu-icon"></div>
+            </nav>
+        </div>
+    </header>
+    <!--Hero Section-->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">Brighteen Someone's Day Today!</h1>
+                    <p class="hero-subtitle">Brighten your day or someone else's with ou signature bouquets.</p>
+                    <a href="#" class="btn">Shop Now</a>
+                </div>
+                <div class="hero-image">
+                    <img src="/Photo/flower background.avif" alt="home page image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--Best Seller-->
+   <section class="featured-products" id="products">
+        <div class="container">
+            <h2>Best Sellers</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <span class="product-badge">Bestseller</span>
+                    <div class="product-image">
+                        <img src="https://labellarosaflowers.com/cdn/shop/products/FullSizeRender156.jpg?v=1645196351&width=1946" alt="China Bouquets">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">China Bouquets</h3>
+                        <p class="product-price">$300</p>
+                        <a href="#" class="btn">Add to Cart</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://www.sonningflowers.com/wp-content/uploads/2016/06/Pretty-in-Pink-Option-1-1024_compress51.jpg" alt="Pink Bouquets of seasonal flowers">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Pink Bouquets</h3>
+                        <p class="product-price">$250</p>
+                        <a href="#" class="btn">Add to Cart</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <span class="product-badge">New</span>
+                    <div class="product-image">
+                        <img src="https://www.fnp.com/images/pr/l/v20240227153721/sweetheart-chocolate-bouquet_1.jpg" alt="sweetheart-chocolate-bouquet">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">sweetheart-chocolate-bouquet</h3>
+                        <p class="product-price">$500</p>
+                        <a href="#" class="btn">Add to Cart</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://hookok.com/wp-content/uploads/2023/06/911flowerbouquets-53-683x1024.jpg" alt="HOOKOK Bouquets">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">HOOKOK Bouquets</h3>
+                        <p class="product-price">$550</p>
+                        <a href="#" class="btn">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <h2>What Our Customers Say</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">Very satisfied with the services. The flowers were delivered on time and looked just like the photos.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5w4D9WPKxnPmTGqRv8vtvIvJ9X76g0J929A&s" alt="Stella">
+                        </div>
+                        <div class="author-info">
+                            <h4>Stella</h4>
+                            <p>Designer</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p class="testimonial-text">Perfect gift flr Valentine's Day. Delivered right on time and the packing was luxurious.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6SDA6FnRpiLG7RssYH5Xv_qmdMnQXLDY-IQ&s" alt="Nova">
+                        </div>
+                        <div class="author-info">
+                            <h4>Nova</h4>
+                            <p>K-pop</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p class="testimonial-text">I loved that they included a nicely written message card with the flowers.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcfI1htbglEKKr0rIgw-N85y8D9mRQEYeclA&s" alt="Elodie">
+                        </div>
+                        <div class="author-info">
+                            <h4>Elodie</h4>
+                            <p>singer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services</h2>
+                <p>Beyond just flowers, we offer full-service floral solutions for all of life's special moments.</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🌸</div>
+                    <h3>Weddings</h3>
+                    <p>Custom floral designs for your special day, from bridal bouquets to ceremony installations.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">🏢</div>
+                    <h3>Corporate</h3>
+                    <p>Weekly floral arrangements and event decor to enhance your business environment.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">🏠</div>
+                    <h3>Home Delivery</h3>
+                    <p>Weekly or monthly subscription services to keep your home filled with fresh flowers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+     <!-- Newsletter -->
+    <section class="newsletter" id="contact">
+        <div class="container">
+            <h2>Stay Updated</h2>
+            <p>Subscribe to our newsletter for exclusive offers, early access to new products, and skincare tips.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Your email address" class="newsletter-input" required>
+                <button type="submit" class="newsletter-btn">Subscribe</button>
+            </form>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>Bloom & Petal</h3>
+                    <p>Bringing nature's beauty into your life through thoughtfully designed floral arrangements and exceptional service.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Best Seller</a></li>
+                        <li><a href="#">Product</a></li>
+                        <li><a href="#">Services</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <p>123 Flower Lane</p>
+                    <p>Portland, OR 97205</p>
+                    <p>(555) 123-4567</p>
+                    <p>hello@bloomandpetal.com</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Opening Hours</h3>
+                    <p>Monday - Friday: 9am - 6pm</p>
+                    <p>Saturday: 10am - 5pm</p>
+                    <p>Sunday: 12pm - 4pm</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2023 Bloom & Petal. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
